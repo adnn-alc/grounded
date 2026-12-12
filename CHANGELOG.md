@@ -8,6 +8,15 @@ All notable changes to Grounded are listed here. Versions follow [Semantic Versi
 
 ## [Unreleased]
 
+## [1.6.3] — 2026-12-12
+
+Updates under the hood. Nothing changes in your database.
+
+- The database library is now better-sqlite3 13 (was 12), which comes with SQLite 3.54. Nothing looks or works differently
+- The Docker image is built on the latest Node 24 Alpine image
+- The bundled fonts got small updates from Fontsource
+- For development: Vite 8.4, oxlint 1.97 and concurrently 10.1
+
 ## [1.6.2] — 2026-12-12
 
 A fix for bags taken out of the freezer, and a tidier sidebar. Nothing changes in your database.
