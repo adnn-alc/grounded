@@ -8,6 +8,13 @@ All notable changes to Grounded are listed here. Versions follow [Semantic Versi
 
 ## [Unreleased]
 
+## [1.6.2] — 2026-12-12
+
+A fix for bags taken out of the freezer, and a tidier sidebar. Nothing changes in your database.
+
+- A bag's day now leaves out the days it spent in the freezer: a bag frozen on day 14 still reads day 14 when it comes out, instead of counting from the roast date. This shows on Beans, the bag's page, Home, Dial-in, Quick log and Stock. History and the bag's charts still count each coffee's days off roast
+- On Refined, the sidebar no longer has a **Finished bags** link: open it from the **Open / Finished** switch at the top of Beans, as on Extraction
+
 ## [1.6.1] — 2026-11-13
 
 An update under the hood. Nothing changes in your database.
