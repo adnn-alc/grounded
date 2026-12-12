@@ -12,7 +12,7 @@ import { PourBar } from '../components/ExtractionInspector.tsx'
 import { useUnits, wholeMass, type UnitHelpers } from '../hooks/useUnits.ts'
 import { hasNote, MAX_POURS, ROUND_POUR_TO, toggleNote, useBrewForm, useShotForm } from '../hooks/useDialinForm.ts'
 import { RPM_OPTIONS, rpmLabel } from '../data/grinderRpm.ts'
-import { daysOffRoast } from '../data/beans.ts'
+import { bagDay } from '../data/beans.ts'
 import { withCurrent } from '../data/gear.ts'
 import { clampRating, mmss, RATING_STEP, ratedText, ratioText } from '../data/taste.ts'
 import type { Bean, Taste } from '../types.ts'
@@ -44,7 +44,7 @@ interface TopProps {
 
 /** The bag's name as the title, Change bag, and the Espresso / Filter switch */
 function Top({ beans, bean, onPick, U, modeSwitch, onBack }: TopProps) {
-  const days = bean ? daysOffRoast(bean) : null
+  const days = bean ? bagDay(bean) : null
   const facts = bean ? [bean.roaster, days != null && `day ${days}`, `${wholeMass(U, bean.remaining)} ${U.mU()} left`].filter(Boolean) : []
   return (
     <div className="xd-top">

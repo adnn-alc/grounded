@@ -4,7 +4,7 @@ import { PageHead } from '../components/Shell.tsx'
 import { LandedGauge, LandedSlider, MiniLanded } from '../components/Landed.tsx'
 import { FreezerSwitch, Frost } from '../components/Frost.tsx'
 import { useUnits, type UnitHelpers } from '../hooks/useUnits.ts'
-import { beanFreshness, daysOffRoast, FRESHNESS_TEXT, frozenSinceText, priceText, type Freshness } from '../data/beans.ts'
+import { bagDay, beanFreshness, daysOffRoast, FRESHNESS_TEXT, frozenSinceText, priceText, type Freshness } from '../data/beans.ts'
 import { dayOf, shortDay, timeOf } from '../data/dates.ts'
 import { mmss, ratingOrder, ratingText, ratioText } from '../data/taste.ts'
 import type { Bean, Brew, Design, Route, Shot, Units } from '../types.ts'
@@ -157,7 +157,7 @@ export function BeanPage({ bean, shots, brews, units, design, goTo, onBack, onDi
 const PILL_TONE: Record<Freshness, string> = { resting: '', window: 'ok', aging: '', past: '', frozen: 'ice' }
 
 function BagPills({ bean, shots, brews, U, onFreeze }: { bean: Bean; shots: Coffee[]; brews: Coffee[]; U: UnitHelpers; onFreeze?: (bean: Bean, frozen: boolean) => void }) {
-  const days = daysOffRoast(bean)
+  const days = bagDay(bean)
   const fresh = beanFreshness(bean)
   const whole = (g: number) => Math.round(parseFloat(U.m(g)))
   const freshText = bean.frozen_at ? `In the freezer, ${frozenSinceText(bean)}` : fresh && days != null && `Day ${days}, ${FRESHNESS_TEXT[fresh]}`

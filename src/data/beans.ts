@@ -50,11 +50,20 @@ export function freshness(days: number): Freshness {
 /** Days in the freezer: earlier stays plus the current one */
 export const frozenDays = (bean: Bean, now: Date = new Date()): number => (bean.frozen_days ?? 0) + thisStay(bean, now)
 
+/**
+ * The bag's day: days off roast without the days it spent in the freezer, so a bag frozen on day 14
+ * still reads day 14 when it comes out. Null without a usable roast date.
+ */
+export function bagDay(bean: Bean, now: Date = new Date()): number | null {
+  const days = daysOffRoast(bean, now)
+  return days == null ? null : Math.max(0, days - frozenDays(bean, now))
+}
+
 /** 'frozen' while it's in the freezer, else its freshness by the days it has aged; null without a roast date */
 export function beanFreshness(bean: Bean, now: Date = new Date()): Freshness | null {
   if (bean.frozen_at) return 'frozen'
-  const days = daysOffRoast(bean, now)
-  return days == null ? null : freshness(Math.max(0, days - frozenDays(bean, now)))
+  const days = bagDay(bean, now)
+  return days == null ? null : freshness(days)
 }
 
 /**
@@ -88,7 +97,7 @@ export const usualDose = (bean: Bean, fallback: number): number => bean.doses?.[
 
 /** 'Day 10, in its window' or, when it's nearly gone, 'Day 16, about 2 shots left' (Home's open bags) */
 export function bagStatus(bean: Bean, dose: number, now: Date = new Date()): string {
-  const days = daysOffRoast(bean, now)
+  const days = bagDay(bean, now)
   const left = dose > 0 ? Math.floor(bean.remaining / dose) : Infinity
   const day = days == null ? '' : `Day ${days}, `
   if (left < 1) return `${day}not enough for a shot`

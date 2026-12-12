@@ -4,7 +4,7 @@ import { SampleDataBanner } from '../components/SampleDataBanner.tsx'
 import { CareReminder } from '../components/Care.tsx'
 import { Frost } from '../components/Frost.tsx'
 import { useUnits } from '../hooks/useUnits.ts'
-import { bagColor, daysOffRoast, usualDose } from '../data/beans.ts'
+import { bagColor, bagDay, daysOffRoast, usualDose } from '../data/beans.ts'
 import { LandedGauge, MiniLanded } from '../components/Landed.tsx'
 import { dayKey, dayOf, isoDaysAgo, shortDay, timeOf, whenText } from '../data/dates.ts'
 import { mmss, ratingsOf, ratingText, ratioText } from '../data/taste.ts'
@@ -75,7 +75,7 @@ function shelfFoot(left: number, days: number | null, frozen: boolean): string {
 
 function BagOnShelf({ bean, dose, U, onPick }: { bean: Bean; dose: number; U: ReturnType<typeof useUnits>; onPick: () => void }) {
   const pct = bean.weight > 0 ? Math.min(PERCENT, (bean.remaining / bean.weight) * PERCENT) : 0
-  const days = daysOffRoast(bean)
+  const days = bagDay(bean)
   const left = dose > 0 ? Math.floor(bean.remaining / dose) : 0
   const low = bean.stock !== 'good' || left < FEW_SHOTS
   const foot = shelfFoot(left, days, !!bean.frozen_at)

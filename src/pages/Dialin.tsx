@@ -12,7 +12,7 @@ import { useUnits, type UnitHelpers } from '../hooks/useUnits.ts'
 import { hasNote, MAX_POURS, ROUND_POUR_TO, toAmounts, toggleNote, useBrewForm, useShotForm, type CarriedShot } from '../hooks/useDialinForm.ts'
 import { DEFAULT_WATER_RECIPES } from '../data/waterRecipes.ts'
 import { RPM_OPTIONS, rpmLabel } from '../data/grinderRpm.ts'
-import { daysOffRoast } from '../data/beans.ts'
+import { bagDay } from '../data/beans.ts'
 import { withCurrent } from '../data/gear.ts'
 import { clampRating, landedLabel, mmss, RATING_STEP, ratedText, ratioText } from '../data/taste.ts'
 import type { Bean, BeanInput, Brew, BrewInput, Design, DialinDefaults, DialinPreset, DialinStart, Gear, Shot, ShotInput, Taste, Units } from '../types.ts'
@@ -37,7 +37,7 @@ interface BagCardProps {
 }
 
 function BagCard({ beans, bean, onPick, U, lastLine, onUseLast, children }: BagCardProps) {
-  const days = bean ? daysOffRoast(bean) : null
+  const days = bean ? bagDay(bean) : null
   if (!beans.length) {
     return <div className="card"><div className="empty">No open bags. Add one in Beans to link your shots to it.</div></div>
   }

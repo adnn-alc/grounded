@@ -5,7 +5,7 @@ import { PageHead } from '../components/Shell.tsx'
 import { ExtractionBeans } from '../components/ExtractionBeans.tsx'
 import { BeanDosesModal, doseKey } from '../components/BeanDoses.tsx'
 import { FreezerSwitch, Frost } from '../components/Frost.tsx'
-import { beanFreshness, daysOffRoast, FRESHNESS_TEXT, roastedText, withFreezer } from '../data/beans.ts'
+import { bagDay, beanFreshness, daysOffRoast, FRESHNESS_TEXT, roastedText, withFreezer } from '../data/beans.ts'
 import { BeanModal } from '../components/BeanModal.tsx'
 import { activeGear, BASKET_KIND } from '../data/gear.ts'
 import type { Bean, BeanInput, Brew, Design, Gear, Route, Shot, Units } from '../types.ts'
@@ -89,7 +89,7 @@ export function Beans({ beans, shots = [], brews = [], design, gear = [], archiv
       {!extraction && <div className="bean-grid">
         {beans.map(b => {
           const pct = b.weight > 0 ? Math.min(PERCENT, (b.remaining / b.weight) * PERCENT) : 0
-          const days = daysOffRoast(b)
+          const days = bagDay(b)
           const fresh = beanFreshness(b)
           const tags = [b.process, b.roast, b.variety, b.roast_date && roastedText(b.roast_date)].filter(Boolean)
           return (

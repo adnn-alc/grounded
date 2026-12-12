@@ -9,7 +9,7 @@ import { stepValue } from '../components/Fields.tsx'
 import { BagPicker, PageHead } from '../components/Shell.tsx'
 import { useUnits, wholeMass } from '../hooks/useUnits.ts'
 import { useShotForm, type CarriedShot } from '../hooks/useDialinForm.ts'
-import { bagColor, daysOffRoast } from '../data/beans.ts'
+import { bagColor, bagDay } from '../data/beans.ts'
 import { ratioText } from '../data/taste.ts'
 import type { Shot } from '../types.ts'
 import type { EspressoDialinProps } from './Dialin.tsx'
@@ -56,7 +56,7 @@ export function QuickShot({ units, brewModes, modeSwitch, onBack, onFull, ...arg
   const { beans, shots } = args
   const f = useShotForm({ ...args, brewModes })
   const { bean, lastShot } = f
-  const days = bean ? daysOffRoast(bean) : null
+  const days = bean ? bagDay(bean) : null
 
   // Start from the last shot with this bag (or the last shot at all): recipe, grind, gear and its time
   const from = lastShot ?? shots[0]

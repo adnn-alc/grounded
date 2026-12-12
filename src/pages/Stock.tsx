@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import { PageHead } from '../components/Shell.tsx'
 import { useUnits } from '../hooks/useUnits.ts'
-import { bagColor, daysOffRoast, shotsLeftText, usualDose } from '../data/beans.ts'
+import { bagColor, bagDay, shotsLeftText, usualDose } from '../data/beans.ts'
 import type { Bean, BeanInput, Shot, StockLevel, Units } from '../types.ts'
 
 // ── STOCK ─────────────────────────────────────────────────────────────
@@ -50,7 +50,7 @@ export function Stock({ beans, shots = [], units }: StockProps) {
       {sorted.length > 0 && (
         <div className="card">
           {sorted.map(b => {
-            const days = daysOffRoast(b)
+            const days = bagDay(b)
             const pct = Math.min(PERCENT, fraction(b) * PERCENT)
             return (
               <div key={b.id} className="stock-item" style={{ '--bag': bagColor(b.id) } as CSSProperties}>

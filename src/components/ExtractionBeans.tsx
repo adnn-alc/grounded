@@ -2,7 +2,7 @@ import { useState, type CSSProperties } from 'react'
 import Ico from './Ico.tsx'
 import { doseKey } from './BeanDoses.tsx'
 import { FreezerSwitch, Frost } from './Frost.tsx'
-import { bagColor, beanFreshness, daysOffRoast, FRESHNESS_TEXT, priceText, roastedText } from '../data/beans.ts'
+import { bagColor, bagDay, beanFreshness, FRESHNESS_TEXT, priceText, roastedText } from '../data/beans.ts'
 import { shortDay } from '../data/dates.ts'
 import { mmss, ratingOrder, ratingText } from '../data/taste.ts'
 import type { UnitHelpers } from '../hooks/useUnits.ts'
@@ -61,7 +61,7 @@ export function ExtractionBeans({ beans, shots, brews, U, onAdd, onEdit, onDoses
       <div className="xshelf xbeans-shelf">
         {beans.map(b => {
           const pct = b.weight > 0 ? Math.min(PERCENT, (b.remaining / b.weight) * PERCENT) : 0
-          const days = daysOffRoast(b)
+          const days = bagDay(b)
           const on = b.id === bean?.id
           // The first click picks the bag and shows it below; a click on the bag you picked opens its page
           const opens = Boolean(onOpen) && b.id === pickedId
@@ -107,7 +107,7 @@ interface BagDetailsProps {
 }
 
 function BagDetails({ bean, shots, brews, U, whole, num, onEdit, onDoses, onArchive, onFreeze, onDialIn, onOpen }: BagDetailsProps) {
-  const days = daysOffRoast(bean)
+  const days = bagDay(bean)
   const fresh = beanFreshness(bean)
   const doses = bean.doses || []
   const from = [bean.roaster, bean.origin?.replace(' · ', ', '), bean.altitude].filter(Boolean).join(', ')
