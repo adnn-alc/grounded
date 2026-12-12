@@ -18,19 +18,19 @@ const LIBRARY: NavEntry[] = [
   { id: 'stats',        label: 'Stats',   icon: 'chart' },
 ]
 const BAGS: NavEntry[] = [
-  { id: 'stock',          label: 'Stock',         icon: 'box' },
-  { id: 'archived-beans', label: 'Finished bags', icon: 'archive' },
-  { id: 'tips',           label: 'Tips',          icon: 'note' },
+  { id: 'stock', label: 'Stock', icon: 'box' },
+  { id: 'tips',  label: 'Tips',  icon: 'note' },
 ]
 
 /** Page names, also used for the browser tab title */
 export const ROUTE_LABELS: Record<Route, string> = {
   ...Object.fromEntries([...WORKSPACE, ...LIBRARY, ...BAGS].map(e => [e.id, e.label])),
+  'archived-beans': 'Finished bags',
   bean: 'Bag',
 } as Record<Route, string>
 
-/** Pages that light up another page's link: a bag's page belongs to Beans */
-const PART_OF: Partial<Record<Route, Route>> = { bean: 'beans' }
+/** Pages that light up another page's link: finished bags and a bag's page belong to Beans (its Open / Finished switch) */
+const PART_OF: Partial<Record<Route, Route>> = { 'archived-beans': 'beans', bean: 'beans' }
 const isOn = (route: Route, id: Route): boolean => route === id || PART_OF[route] === id
 
 const BRAND_SIZE = 26

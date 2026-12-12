@@ -180,7 +180,6 @@ export default function App() {
     beans: beans.length,
     recipes: recipes.length,
     gear: gear.length,
-    'archived-beans': archivedBeans.length,
   }
   const openSettings = () => setSettingsOpen(true)
 
